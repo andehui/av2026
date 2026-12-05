@@ -1,643 +1,337 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>日本精彩影片汇总</title>
-  <style>
-    body {
-      font-family: "Microsoft YaHei", Arial, sans-serif;
-      margin: 0;
-      padding: 20px;
-      background: #f5f7fa;
-      color: #333;
-    }
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      background: #fff;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-    }
-    h1 {
-      text-align: center;
-      color: #1a73e8;
-      margin-bottom: 8px;
-    }
-    .note {
-      text-align: center;
-      color: #666;
-      font-size: 14px;
-      margin-bottom: 25px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-    }
-    th, td {
-      border: 1px solid #e0e0e0;
-      padding: 12px 10px;
-      text-align: left;
-    }
-    th {
-      background: #1a73e8;
-      color: white;
-      font-weight: 600;
-    }
-    tr:nth-child(even) {
-      background: #f8f9fa;
-    }
-    tr:hover {
-      background: #e8f0fe;
-    }
-    a {
-      color: #1a73e8;
-      text-decoration: none;
-      font-weight: 500;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-    .footer {
-      margin-top: 30px;
-      text-align: center;
-      font-size: 13px;
-      color: #888;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>精选影视资源导航</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --card-hover: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #ec4899;
+            --tag-bg: rgba(236, 72, 153, 0.15);
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #ec4899, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .search-box {
+            max-width: 480px;
+            margin: 1.5rem auto 0;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1.2rem;
+            border-radius: 9999px;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+        }
+
+        .category-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+            padding-left: 0.75rem;
+            border-left: 4px solid var(--accent);
+            color: var(--text-main);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            background-color: var(--card-hover);
+            border-color: var(--accent);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .site-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            background-color: var(--tag-bg);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .site-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            background-color: rgba(255, 255, 255, 0.06);
+            color: #cbd5e1;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <h1>日本精彩影片汇总</h1>
-    <p class="note">数据由AI自动搜集更新<br>
-    参与讨论关注<a href="https://x.com/btc1860" target="_blank">@周树人X</a></p>
 
-
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1805477885216561"
-     crossorigin="anonymous"></script>
-
-
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1805477885216561"
-     crossorigin="anonymous"></script>
-<!-- av2027 -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-1805477885216561"
-     data-ad-slot="5012828458"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
-
-
-
-    
-
-    <table>
-      <thead>
-        <tr>
-          <th style="width:60px;">序号</th>
-          <th style="width:140px;">演员名称</th>
-          <th>标题</th>
-          <th style="width:130px;">推文链接</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>1</td>
-          <td>波多野结衣</td>
-          <td>家庭角色多人剧情</td>
-          <td><a href="https://x.com/btc1860/status/2120338736332611599" target="_blank">查看推文</a></td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>大桥未久</td>
-          <td>职场同事上司剧情</td>
-          <td><a href="https://x.com/btc1860/status/2120157753738154136" target="_blank">查看推文</a></td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td>西田卡莉娜</td>
-          <td>学生老师多人互动</td>
-          <td><a href="https://x.com/btc1860/status/2120192180262494279" target="_blank">查看推文</a></td>
-        </tr>
-        <tr>
-          <td>4</td>
-          <td>石原莉奈</td>
-          <td>邻居多人角互动角色</td>
-          <td><a href="https://x.com/btc1860/status/2120087450265714771" target="_blank">查看推文</a></td>
-        </tr>
-        <tr>
-          <td>5</td>
-          <td>琴音梨亚</td>
-          <td>家庭角色女儿爸爸</td>
-          <td><a href="https://x.com/btc1860/status/2120050526666756413" target="_blank">查看推文</a></td>
-        </tr>
-        <tr>
-          <td>6</td>
-          <td>通野未帆</td>
-          <td>哥哥妹妹不负责系列</td>
-          <td><a href="https://x.com/btc1860/status/2120184142218637483" target="_blank">查看推文</a></td>
-        </tr>
-        <tr>
-          <td>7</td>
-          <td>水菜丽</td>
-          <td>男邻居爱上独居的我</td>
-          <td><a href="https://x.com/btc1860/status/2120159461075771439" target="_blank">查看推文</a></td>
-        </tr>
-        <tr>
-          <td>8</td>
-          <td>朝桐光</td>
-          <td>限制环境粗暴剧情</td>
-          <td><a href="https://x.com/btc1860/status/2119819562405494858" target="_blank">查看推文</a></td>
-        </tr>
-
-
- <tr>
-          <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1805477885216561"
-     crossorigin="anonymous"></script>
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-format="fluid"
-     data-ad-layout-key="-6t+ed+2i-1n-4w"
-     data-ad-client="ca-pub-1805477885216561"
-     data-ad-slot="6816379615"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
-   
-        </tr>
-
-        
-        <tr>
-          <td>9</td>
-          <td>三上悠亚</td>
-          <td>办公室同事多人剧情</td>
-          <td><a href="https://x.com/btc1860/status/2119958933184102788" target="_blank">查看推文</a></td>
-        </tr>
-        <tr>
-          <td>10</td>
-          <td>三上悠亚</td>
-          <td>制服角色爱好多人</td>
-          <td><a href="https://x.com/btc1860/status/2120311831235547255" target="_blank">查看推文</a></td>
-        </tr>
-        <tr>
-          <td>11</td>
-          <td>波多野结衣</td>
-          <td>经典风格作品推荐</td>
-          <td><a href="https://x.com/btc1860/status/2121074524406034537" target="_blank">查看推文</a></td>
-        </tr>
-        <tr>
-          <td>12</td>
-          <td>河北彩花</td>
-          <td>温泉旅行多人系列</td>
-          <td><a href="https://x.com/btc1860/status/2120719985513509052" target="_blank">查看推文</a></td>
-        </tr>
-        <tr>
-          <td>13</td>
-          <td>石川澪</td>
-          <td>青涩初登场剧情</td>
-          <td><a href="https://x.com/btc1860/status/2120192180262494279" target="_blank">查看推文</a></td>
-        </tr>
-        <tr>
-          <td>14</td>
-          <td>相泽南</td>
-          <td>职场同事出差剧情推荐</td>
-          <td><a href="https://x.com/btc1860/status/2120763419221790925" target="_blank">查看推文</a></td>
-        </tr>
-        <tr>
-          <td>15</td>
-          <td>相泽南</td>
-          <td>出道代表作推荐</td>
-          <td><a href="https://x.com/btc1860/status/2120709665940197607" target="_blank">查看推文</a></td>
-        </tr>
-        <tr>
-          <td>16</td>
-          <td>大桥未久</td>
-          <td>职场野蛮领导爱上我</td>
-          <td><a href="https://x.com/btc1860/status/2120711978838798615" target="_blank">查看推文</a></td>
-        </tr>
-        <tr>
-          <td>17</td>
-          <td>樱木优希音</td>
-          <td>角色互动角色多人</td>
-          <td><a href="https://x.com/btc1860/status/2120370935387844728" target="_blank">查看推文</a></td>
-        </tr>
-        <tr>
-          <td>18</td>
-          <td>芦名穗花</td>
-          <td>护理角色医生护士</td>
-          <td><a href="https://x.com/btc1860/status/2120747667659624586" target="_blank">查看推文</a></td>
-        </tr>
-        <tr>
-          <td>19</td>
-          <td>宫下玲奈</td>
-          <td>伦理角色亲人妹妹</td>
-          <td><a href="https://x.com/btc1860/status/2120448437183467640" target="_blank">查看推文</a></td>
-        </tr>
-
-        
-        <tr>
-          <td>20</td>
-          <td>白户铃香</td>
-          <td>极品车内多人互动</td>
-          <td><a href="https://x.com/btc1860/status/2121914567194513858" target="_blank">查看推文</a></td>
-        </tr>
-
-
-         <tr>
-          <td>21</td>
-          <td>田村香奈</td>
-          <td>极品神颜大肚老头</td>
-          <td><a href="https://x.com/btc1860/status/2121857795914125359" target="_blank">查看推文</a></td>
-        </tr>
-
- <tr>
-          <td>22</td>
-          <td>白浜美羽</td>
-          <td>大连续潮吹多人主题</td>
-          <td><a href="https://x.com/btc1860/status/2121857795914125359" target="_blank">查看推文</a></td>
-        </tr>
-
-         <tr>
-          <td>23</td>
-          <td>波多野结衣</td>
-          <td>极美女油腻秃头男反差</td>
-          <td><a href="https://x.com/btc1860/status/2122867455265849535" target="_blank">查看推文</a></td>
-        </tr>
-
-
- <tr>
-          <td>24</td>
-          <td>河北彩花</td>
-          <td>书房内的学生老师禁忌</td>
-          <td><a href="https://x.com/btc1860/status/2123025572419043744" target="_blank">查看推文</a></td>
-        </tr>
-
-        <tr>
-          <td>25</td>
-          <td>架乃由罗.多人</td>
-          <td>经典多名女优同时上阵</td>
-          <td><a href="https://x.com/btc1860/status/2123035758088892720" target="_blank">查看推文</a></td>
-        </tr>
-
-
- <tr>
-          <td>26</td>
-          <td>女高中生</td>
-          <td>丝袜校服夜醉搭讪</td>
-          <td><a href="https://x.com/btc1860/status/2123201952364527934" target="_blank">查看推文</a></td>
-        </tr>
-
-
-
-         <tr>
-          <td>27</td>
-          <td>苍井空</td>
-          <td>苍井空的最后一部</td>
-          <td><a href="https://x.com/btc1860/status/2121967967554675135" target="_blank">查看推文</a></td>
-        </tr>
-
-
-
-
- <tr>
-          <td>28</td>
-          <td>あず梓希</td>
-          <td>天真认真又戴眼镜的女孩</td>
-          <td><a href="https://x.com/btc1860/status/2123240392040845603" target="_blank">查看推文</a></td>
-        </tr>
-
-
-        <tr>
-          <td>29</td>
-          <td>桐谷铃音</td>
-          <td>主打深夜街头纪实风</td>
-          <td><a href="https://x.com/btc1860/status/2123364847157133722" target="_blank">查看推文</a></td>
-        </tr>
-
-          <tr>
-          <td>30</td>
-          <td>京野美麗</td>
-          <td>熟女被缠人舌技所逼疯的熟妇</td>
-          <td><a href="https://x.com/btc1860/status/2123597859170009545" target="_blank">查看推文</a></td>
-        </tr>
-
-
-          <tr>
-          <td>31</td>
-          <td>石川澪</td>
-          <td>新人 20歳青春美少女反差</td>
-          <td><a href="https://x.com/btc1860/status/2123582096501539138" target="_blank">查看推文</a></td>
-        </tr>
-
- <tr>
-          <td>32</td>
-          <td>松下纱荣子</td>
-          <td>人妻推销强迫挣脱强暴魔</td>
-          <td><a href="https://x.com/btc1860/status/2123428583624294723" target="_blank">查看推文</a></td>
-        </tr>
-
-         <tr>
-          <td>33</td>
-          <td>苍井真奈美</td>
-          <td>纯情强贱禁忌幼稚女</td>
-          <td><a href="https://x.com/btc1860/status/2123393834155696524" target="_blank">查看推文</a></td>
-        </tr>
-
-
-          <tr>
-          <td>34</td>
-          <td>明里つむぎ</td>
-          <td>独女教师强迫恥辱の姦計</td>
-          <td><a href="https://x.com/btc1860/status/2123630474711146876" target="_blank">查看推文</a></td>
-        </tr>
-
-
-          <tr>
-          <td>35</td>
-          <td>荒木亚里沙</td>
-          <td>最爱大叔的邻家幼女</td>
-          <td><a href="https://x.com/btc1860/status/2123634641412538786" target="_blank">查看推文</a></td>
-        </tr>
-
-
-           <tr>
-          <td>36</td>
-          <td>石原莉奈</td>
-          <td>秘书凌辱爱人契约</td>
-          <td><a href="https://x.com/btc1860/status/2123741713600782711" target="_blank">查看推文</a></td>
-        </tr>
-        
-        
-<tr>
-          <td>37</td>
-          <td>石原莉奈</td>
-          <td>调教的石原慢慢堕落</td>
-          <td><a href="https://x.com/btc1860/status/2123959585254039857" target="_blank">查看推文</a></td>
-        </tr>
-
-<tr>
-          <td>38</td>
-          <td>宇川莉绪</td>
-          <td>凌辱楚楚可怜双双飞天</td>
-          <td><a href="https://x.com/btc1860/status/2123986257579839510" target="_blank">查看推文</a></td>
-        </tr>
-
-
-        <tr>
-          <td>39</td>
-          <td>桐岛丽乃</td>
-          <td>监禁调教女狱犯多人经典</td>
-          <td><a href="https://x.com/btc1860/status/2124107963816399138" target="_blank">查看推文</a></td>
-        </tr>
-
-
-        
-        
-      </tbody>
-    </table>
-
-    <div class="footer">
- <p class="note">如果你有想看的内容<br>
-    点击此处<a href="https://x.com/btc1860/status/2123027640500322624" target="_blank">给我留言</a></p>
-
-
-    <br>
-
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1805477885216561"
-     crossorigin="anonymous"></script>
-<!-- av2027 -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-1805477885216561"
-     data-ad-slot="5012828458"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
-
-
-
-<!-- 币安响应式图片广告开始 -->
-<style>
-  /* 广告容器基础样式：默认固定在右下角 */
-  #binance-img-ad {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    width: 300px; /* 电脑端默认宽度 */
-    max-width: 85vw; /* 防止极窄屏幕溢出 */
-    z-index: 99999;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-    background-color: #181a20;
-    border: 1px solid #f0b90b;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    cursor: pointer;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-  }
-
-  /* 鼠标悬停时的轻微上浮动效 */
-  #binance-img-ad:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 30px rgba(240, 185, 11, 0.25);
-  }
-
-  /* 跳转链接与图片自适应 */
-  #binance-ad-link {
-    display: block;
-    width: 100%;
-    text-decoration: none;
-    position: relative;
-    line-height: 0; /* 消除图片底部默认缝隙 */
-  }
-
-  #binance-ad-link img {
-    width: 100%;
-    height: auto; /* 高度随宽度自动等比例缩放 */
-    display: block;
-  }
-
-  /* 底部邀请码条 */
-  #binance-ad-ref {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 12px;
-    background-color: #1e2329;
-    border-top: 1px solid rgba(240, 185, 11, 0.25);
-    color: #eaecef;
-    font-size: 12px;
-    line-height: 1.4;
-  }
-
-  #binance-ad-ref-label {
-    color: #b7bdc6;
-  }
-
-  #binance-ad-ref-code {
-    color: #f0b90b;
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.5px;
-    background: rgba(240, 185, 11, 0.12);
-    border: 1px dashed rgba(240, 185, 11, 0.6);
-    border-radius: 4px;
-    padding: 1px 7px;
-    margin-left: 4px;
-  }
-
-  #binance-ad-copy-btn {
-    background-color: #f0b90b;
-    color: #181a20;
-    border: none;
-    border-radius: 4px;
-    padding: 3px 8px;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s;
-  }
-
-  #binance-ad-copy-btn:hover {
-    background-color: #fcd535;
-  }
-
-  /* 右上角关闭按钮 */
-  #binance-ad-close {
-    position: absolute;
-    top: 6px;
-    right: 6px;
-    width: 24px;
-    height: 24px;
-    background-color: rgba(0, 0, 0, 0.65);
-    color: #ffffff;
-    border: none;
-    border-radius: 50%;
-    font-size: 16px;
-    line-height: 24px;
-    text-align: center;
-    cursor: pointer;
-    z-index: 10;
-    padding: 0;
-    transition: background-color 0.2s;
-  }
-
-  #binance-ad-close:hover {
-    background-color: rgba(240, 185, 11, 0.9);
-    color: #181a20;
-  }
-
-  /* 手机端自适应调整 (屏幕宽度小于 768px 时触发) */
-  @media screen and (max-width: 768px) {
-    #binance-img-ad {
-      width: 190px; /* 手机端自动缩小 */
-      bottom: 15px;
-      right: 15px;
-      border-radius: 8px;
-    }
-
-    #binance-ad-ref {
-      padding: 6px 8px;
-      font-size: 11px;
-    }
-
-    #binance-ad-ref-code {
-      font-size: 11px;
-      padding: 1px 5px;
-    }
-
-    #binance-ad-copy-btn {
-      padding: 2px 6px;
-      font-size: 10px;
-    }
-  }
-</style>
-
-<div id="binance-img-ad">
-  <!-- 关闭按钮 -->
-  <button id="binance-ad-close" title="关闭广告" onclick="closeBinanceAd(event)">×</button>
-
-  <!-- 广告点击跳转链接 -->
-  <a id="binance-ad-link" href="https://www.bsmkweb.net/join?ref=A6A88" target="_blank" rel="noopener noreferrer">
-    <!-- 请将下方的 src 替换为您自己的图片链接 (.jpg / .png / .webp / .gif) -->
-    <img src="bian.jpg" alt="币安注册广告（邀请码：A6A88）">
-  </a>
-
-  <!-- 邀请码展示与复制栏 -->
-  <div id="binance-ad-ref">
-    <div>
-      <span id="binance-ad-ref-label">福利邀请码：</span>
-      <span id="binance-ad-ref-code">A6A88</span>
+<div class="container">
+    <header>
+        <h1>精选站点导航</h1>
+        <p>高口碑 · 免费在线 · 实时更新</p>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="搜索站点名称、特点或标签（如：中文字幕、无码）...">
+        </div>
+    </header>
+
+    <div class="category-title">综合主力推荐</div>
+    <div class="grid" id="siteGrid">
+        <!-- MissAV -->
+        <a href="https://missav.ws" target="_blank" rel="noopener noreferrer" class="card">
+            <div>
+                <div class="card-header">
+                    <span class="site-name">MissAV</span>
+                    <span class="badge">首选主力</span>
+                </div>
+                <p class="site-desc">片源数量极其庞大，更新速度极快。中文字幕资源最全，检索功能强大，支持按女优、番号、标签精准筛选。</p>
+            </div>
+            <div class="tags">
+                <span class="tag">中文字幕</span>
+                <span class="tag">片源最全</span>
+                <span class="tag">无码流出</span>
+                <span class="tag">VR专区</span>
+            </div>
+        </a>
+
+        <!-- Jable.TV -->
+        <a href="https://jable.tv" target="_blank" rel="noopener noreferrer" class="card">
+            <div>
+                <div class="card-header">
+                    <span class="site-name">Jable.TV</span>
+                    <span class="badge">极速高清</span>
+                </div>
+                <p class="site-desc">界面干净简洁，加载与缓冲速度极快，播放体验流畅。支持鼠标悬停预览片段，非常适合追求高画质与稳定性的用户。</p>
+            </div>
+            <div class="tags">
+                <span class="tag">高清画质</span>
+                <span class="tag">加载极快</span>
+                <span class="tag">广告极少</span>
+                <span class="tag">中文字幕</span>
+            </div>
+        </a>
+
+        <!-- Netflav -->
+        <a href="https://netflav.com" target="_blank" rel="noopener noreferrer" class="card">
+            <div>
+                <div class="card-header">
+                    <span class="site-name">Netflav</span>
+                    <span class="badge">分类细致</span>
+                </div>
+                <p class="site-desc">界面风格类似流媒体平台，UI 现代美观，影片分类和标签整理得非常清晰，支持智能搜索与多维度筛选。</p>
+            </div>
+            <div class="tags">
+                <span class="tag">界面美观</span>
+                <span class="tag">分类清晰</span>
+                <span class="tag">繁体中文</span>
+            </div>
+        </a>
+
+        <!-- Supjav -->
+        <a href="https://supjav.com" target="_blank" rel="noopener noreferrer" class="card">
+            <div>
+                <div class="card-header">
+                    <span class="site-name">Supjav</span>
+                    <span class="badge">无码专区</span>
+                </div>
+                <p class="site-desc">专注于无码作品、素人题材以及 AI 去码（无码破解/流出）资源，片库深度好，适合寻找特定类型作品。</p>
+            </div>
+            <div class="tags">
+                <span class="tag">无码破解</span>
+                <span class="tag">素人题材</span>
+                <span class="tag">高清完整</span>
+            </div>
+        </a>
+
+        <!-- AV01 -->
+        <a href="https://www.av01.tv" target="_blank" rel="noopener noreferrer" class="card">
+            <div>
+                <div class="card-header">
+                    <span class="site-name">AV01</span>
+                    <span class="badge">新作速递</span>
+                </div>
+                <p class="site-desc">每日紧跟日本最新发售动态，新作上架速度很快，女优标签体系完善，方便按演员追新。</p>
+            </div>
+            <div class="tags">
+                <span class="tag">每日更新</span>
+                <span class="tag">新作丰富</span>
+                <span class="tag">女优索引</span>
+            </div>
+        </a>
+
+        <!-- nJAV -->
+        <a href="https://njav.tv" target="_blank" rel="noopener noreferrer" class="card">
+            <div>
+                <div class="card-header">
+                    <span class="site-name">nJAV</span>
+                    <span class="badge">优质备选</span>
+                </div>
+                <p class="site-desc">与 MissAV 体验相近的优质替代站点，线路稳定，涵盖海量高清有码及无码流媒体资源，适合作为备用书签。</p>
+            </div>
+            <div class="tags">
+                <span class="tag">线路稳定</span>
+                <span class="tag">高清在线</span>
+                <span class="tag">备用推荐</span>
+            </div>
+        </a>
     </div>
-    <button id="binance-ad-copy-btn" type="button" onclick="copyBinanceRefCode(event)">复制</button>
-  </div>
+
+    <div class="category-title">番号查询与数据库</div>
+    <div class="grid">
+        <!-- JavDB -->
+        <a href="https://javdb.com" target="_blank" rel="noopener noreferrer" class="card">
+            <div>
+                <div class="card-header">
+                    <span class="site-name">JavDB</span>
+                    <span class="badge">口碑评分</span>
+                </div>
+                <p class="site-desc">最权威的番号资料库与评分社区，可查看作品封面、演员阵容、用户真实评分及磁力链接，搭配在线站使用最佳。</p>
+            </div>
+            <div class="tags">
+                <span class="tag">番号检索</span>
+                <span class="tag">排行榜单</span>
+                <span class="tag">用户评分</span>
+            </div>
+        </a>
+
+        <!-- JavLibrary -->
+        <a href="https://www.javlibrary.com" target="_blank" rel="noopener noreferrer" class="card">
+            <div>
+                <div class="card-header">
+                    <span class="site-name">JavLibrary</span>
+                    <span class="badge">老牌图鉴</span>
+                </div>
+                <p class="site-desc">历史悠久的作品目录与影评讨论区，适合通过高评价榜单、热门话题来发掘经典神作。</p>
+            </div>
+            <div class="tags">
+                <span class="tag">经典榜单</span>
+                <span class="tag">影评社区</span>
+                <span class="tag">资料齐全</span>
+            </div>
+        </a>
+    </div>
+
+    <footer>
+        <p>提示：此类站点域名偶尔会因网络原因变更，如遇无法访问可尝试使用备用域名或开启安全 DNS。</p>
+    </footer>
 </div>
 
 <script>
-  function closeBinanceAd(event) {
-    event.preventDefault();
-    event.stopPropagation();
-    var adContainer = document.getElementById('binance-img-ad');
-    if (adContainer) {
-      adContainer.style.display = 'none';
-    }
-  }
+    // 实时搜索过滤功能
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.card');
 
-  function copyBinanceRefCode(event) {
-    event.preventDefault();
-    event.stopPropagation();
-    var code = 'A6A88';
-    var btn = document.getElementById('binance-ad-copy-btn');
-
-    function showCopied() {
-      if (!btn) return;
-      var originalText = btn.textContent;
-      btn.textContent = '已复制';
-      setTimeout(function () {
-        btn.textContent = originalText;
-      }, 1500);
-    }
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(code).then(showCopied).catch(function () {
-        fallbackCopy(code, showCopied);
-      });
-    } else {
-      fallbackCopy(code, showCopied);
-    }
-  }
-
-  function fallbackCopy(text, callback) {
-    var textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    textarea.select();
-    try {
-      document.execCommand('copy');
-      if (callback) callback();
-    } catch (e) {}
-    document.body.removeChild(textarea);
-  }
+    searchInput.addEventListener('input', function(e) {
+        const keyword = e.target.value.toLowerCase().trim();
+        cards.forEach(card => {
+            const text = card.innerText.toLowerCase();
+            if (text.includes(keyword)) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
 </script>
-<!-- 币安响应式图片广告结束 -->
 
-
-
-
-
-
-      
-    </div>
-  </div>
 </body>
 </html>
